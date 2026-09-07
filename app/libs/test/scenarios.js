@@ -45,7 +45,7 @@ export const MOCK_PRODUCTS = [
     totalInventory: 5,
     variants: [{ nodes: [{ price: "45000.00" }] }],
   },
-  {
+  /* {
     id: "mock-preorder",
     title: "Winter Drop Heavyweight Hoodie",
     price: "3200.00",
@@ -58,7 +58,7 @@ export const MOCK_PRODUCTS = [
     inventoryQuantity: 10,
     totalInventory: 10,
     variants: [{ nodes: [{ price: "3200.00" }] }],
-  },
+  }, */
   {
     id: "mock-digital",
     title: "Digital Store Gift Card",
@@ -75,7 +75,7 @@ export const MOCK_PRODUCTS = [
 ];
 
 /**
- * Generates 14 relative scenario presets based on current date, store cut-off time,
+ * Generates 13 relative scenario presets based on current date, store cut-off time,
  * and home country. Keeps test scenarios perpetually fresh and realistic.
  */
 export function getSavedScenarios(
@@ -184,7 +184,7 @@ export function getSavedScenarios(
       explanation:
         "Combines custom production lead times with long international transit zones, keeping customer expectations clear from day one.",
     },
-    {
+    /* {
       id: 7,
       number: "07",
       title: "Pre-order with your own date",
@@ -197,10 +197,10 @@ export function getSavedScenarios(
       productId: "mock-preorder",
       explanation:
         "Displays a fixed merchant-defined shipping date rather than dynamic calculation, ideal for seasonal drops and upcoming collections.",
-    },
+    }, */
     {
-      id: 8,
-      number: "08",
+      id: 7,
+      number: "07",
       title: "Digital product",
       subtitle: "Gift card, nothing ships",
       badge: "Rule",
@@ -213,8 +213,8 @@ export function getSavedScenarios(
         "Digital items and gift cards match a 'Hide widget' rule, preventing delivery estimates from showing on non-physical goods.",
     },
     {
-      id: 9,
-      number: "09",
+      id: 8,
+      number: "08",
       title: "Shopper's location unknown",
       subtitle: "VPN, privacy mode, or a bot",
       badge: "Fallback",
@@ -227,8 +227,8 @@ export function getSavedScenarios(
         "When IP geolocation cannot resolve a country, the fallback mechanism displays your store's fallback estimate or prompts for postal code.",
     },
     {
-      id: 10,
-      number: "10",
+      id: 9,
+      number: "09",
       title: "Country outside your named zones",
       subtitle: "An order from Brazil",
       badge: "Zone",
@@ -241,8 +241,8 @@ export function getSavedScenarios(
         "When a shopper is in a country not listed in your named delivery zones, the fallback Rest of World zone transit times automatically apply.",
     },
     {
-      id: 11,
-      number: "11",
+      id: 10,
+      number: "10",
       title: "Ordered on a Friday",
       subtitle: "Standard service to the US",
       badge: "Carrier",
@@ -255,8 +255,8 @@ export function getSavedScenarios(
         "Orders dispatched heading into the weekend account for carrier non-operating days (Saturday & Sunday) during transit calculation.",
     },
     {
-      id: 12,
-      number: "12",
+      id: 11,
+      number: "11",
       title: "Peak season",
       subtitle: "The same order, placed in December",
       badge: "Buffer",
@@ -270,8 +270,8 @@ export function getSavedScenarios(
         "Inside your peak window the whole transit range widens. It's the difference between a January of apologies and a January of nothing.",
     },
     {
-      id: 13,
-      number: "13",
+      id: 12,
+      number: "12",
       title: "Ten minutes to midnight",
       subtitle: "23:50, cut-off long gone",
       badge: "Cut-off",
@@ -284,8 +284,8 @@ export function getSavedScenarios(
         "Late-night orders placed just before midnight are evaluated against tomorrow's fulfillment schedule rather than today's.",
     },
     {
-      id: 14,
-      number: "14",
+      id: 13,
+      number: "13",
       title: "Shopper in another timezone",
       subtitle: "New York afternoon, local night",
       badge: "Timezone",

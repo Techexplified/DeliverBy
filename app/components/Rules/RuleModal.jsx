@@ -130,13 +130,13 @@ export default function RuleModal({
               >
                 Use custom dispatch time
               </button>
-              <button
+              {/* <button
                 type="button"
                 className={`rules-seg-btn ${behaviour === "merchant" ? "active" : ""}`}
                 onClick={() => setBehaviour("merchant")}
               >
                 Show the date I set
-              </button>
+              </button> */}
               <button
                 type="button"
                 className={`rules-seg-btn ${behaviour === "hide" ? "active" : ""}`}
@@ -194,11 +194,11 @@ export default function RuleModal({
               </div>
             )}
 
-            {behaviour === "merchant" && (
+            {/* {behaviour === "merchant" && (
               <p style={{ fontSize: "12.5px", color: "#616161", margin: "6px 0 0", lineHeight: "18px" }}>
                 Shows the date set on the product itself, with no calculation. Right for pre-orders.
               </p>
-            )}
+            )} */}
 
             {behaviour === "hide" && (
               <p style={{ fontSize: "12.5px", color: "#616161", margin: "6px 0 0", lineHeight: "18px" }}>

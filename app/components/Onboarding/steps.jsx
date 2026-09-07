@@ -422,7 +422,7 @@ export function Step4({ formData, updateField }) {
       procMax: 21,
       isEnabled: true,
     },
-    {
+    /* {
       matchField: "tag",
       matchOperator: "is",
       matchValue: "preorder",
@@ -430,7 +430,7 @@ export function Step4({ formData, updateField }) {
       procMin: 0,
       procMax: 0,
       isEnabled: true,
-    },
+    }, */
     {
       matchField: "type",
       matchOperator: "is",
@@ -443,16 +443,21 @@ export function Step4({ formData, updateField }) {
   ];
 
   const toggleRule = (idx) => {
+    if (idx < 0 || idx >= rules.length) return;
     const updated = [...rules];
     updated[idx] = { ...updated[idx], isEnabled: !updated[idx].isEnabled };
     updateField("rules", updated);
   };
 
   const updateRuleField = (idx, field, val) => {
+    if (idx < 0 || idx >= rules.length) return;
     const updated = [...rules];
     updated[idx] = { ...updated[idx], [field]: val };
     updateField("rules", updated);
   };
+
+  const mtoIdx = Math.max(0, rules.findIndex((r) => r.matchValue === "Made to order" || r.behaviour === "estimate"));
+  const digIdx = Math.max(0, rules.findIndex((r) => r.matchValue === "Digital" || r.behaviour === "hide"));
 
   return (
     <div className="ob-card">
@@ -462,44 +467,44 @@ export function Step4({ formData, updateField }) {
       </p>
 
       {/* Rule 1: Made to order */}
-      <div className={`ob-opt-card ${rules[0]?.isEnabled ? "active" : ""}`}>
+      <div className={`ob-opt-card ${rules[mtoIdx]?.isEnabled ? "active" : ""}`}>
         <input
           type="checkbox"
-          checked={Boolean(rules[0]?.isEnabled)}
-          onChange={() => toggleRule(0)}
+          checked={Boolean(rules[mtoIdx]?.isEnabled)}
+          onChange={() => toggleRule(mtoIdx)}
         />
         <div className="ob-opt-content" style={{ flex: 1 }}>
           <h4>Some products are made to order</h4>
           <p>Custom manufacturing takes longer than standard in-stock inventory.</p>
-          {rules[0]?.isEnabled && (
+          {rules[mtoIdx]?.isEnabled && (
             <div className="ob-inline" style={{ marginTop: "10px" }}>
               <span>Product type is</span>
               <input
                 type="text"
                 className="ob-input"
                 style={{ width: "150px", height: "30px" }}
-                value={rules[0]?.matchValue || "Made to order"}
-                onChange={(e) => updateRuleField(0, "matchValue", e.target.value)}
+                value={rules[mtoIdx]?.matchValue || "Made to order"}
+                onChange={(e) => updateRuleField(mtoIdx, "matchValue", e.target.value)}
               />
               <span>· takes</span>
               <input
                 type="number"
                 className="ob-input ob-input-num"
                 style={{ height: "30px" }}
-                value={rules[0]?.procMin ?? 14}
+                value={rules[mtoIdx]?.procMin ?? 14}
                 min={1}
-                max={rules[0]?.procMax - 1}
-                onChange={(e) => updateRuleField(0, "procMin", parseInt(e.target.value) || 0)}
+                max={rules[mtoIdx]?.procMax - 1}
+                onChange={(e) => updateRuleField(mtoIdx, "procMin", parseInt(e.target.value) || 0)}
               />
               <span>to</span>
               <input
                 type="number"
                 className="ob-input ob-input-num"
                 style={{ height: "30px" }}
-                value={rules[0]?.procMax ?? 21}
-                min={rules[0]?.procMin + 1}
+                value={rules[mtoIdx]?.procMax ?? 21}
+                min={rules[mtoIdx]?.procMin + 1}
                 max={365}
-                onChange={(e) => updateRuleField(0, "procMax", parseInt(e.target.value) || 0)}
+                onChange={(e) => updateRuleField(mtoIdx, "procMax", parseInt(e.target.value) || 0)}
               />
               <span>working days</span>
             </div>
@@ -507,8 +512,8 @@ export function Step4({ formData, updateField }) {
         </div>
       </div>
 
-      {/* Rule 2: Pre-orders */}
-      <div className={`ob-opt-card ${rules[1]?.isEnabled ? "active" : ""}`}>
+      {/* Rule 2: Pre-orders (Commented out) */}
+      {/* <div className={`ob-opt-card ${rules[1]?.isEnabled ? "active" : ""}`}>
         <input
           type="checkbox"
           checked={Boolean(rules[1]?.isEnabled)}
@@ -530,27 +535,27 @@ export function Step4({ formData, updateField }) {
             </div>
           )}
         </div>
-      </div>
+      </div> */}
 
-      {/* Rule 3: Digital / No delivery */}
-      <div className={`ob-opt-card ${rules[2]?.isEnabled ? "active" : ""}`}>
+      {/* Rule 2: Digital / No delivery */}
+      <div className={`ob-opt-card ${rules[digIdx]?.isEnabled ? "active" : ""}`}>
         <input
           type="checkbox"
-          checked={Boolean(rules[2]?.isEnabled)}
-          onChange={() => toggleRule(2)}
+          checked={Boolean(rules[digIdx]?.isEnabled)}
+          onChange={() => toggleRule(digIdx)}
         />
         <div className="ob-opt-content" style={{ flex: 1 }}>
           <h4>Some products aren't delivered at all</h4>
           <p>Digital downloads and gift cards. The block hides itself automatically.</p>
-          {rules[2]?.isEnabled && (
+          {rules[digIdx]?.isEnabled && (
             <div className="ob-inline" style={{ marginTop: "10px" }}>
               <span>Product type is</span>
               <input
                 type="text"
                 className="ob-input"
                 style={{ width: "150px", height: "30px" }}
-                value={rules[2]?.matchValue || "Digital"}
-                onChange={(e) => updateRuleField(2, "matchValue", e.target.value)}
+                value={rules[digIdx]?.matchValue || "Digital"}
+                onChange={(e) => updateRuleField(digIdx, "matchValue", e.target.value)}
               />
             </div>
           )}

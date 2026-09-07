@@ -109,7 +109,7 @@ export default function Onboarding() {
     ],
     rules: initialData?.rules?.length > 0 ? initialData.rules : [
       { matchField: "type", matchOperator: "is", matchValue: "Made to order", behaviour: "estimate", procMin: 14, procMax: 21, isEnabled: false },
-      { matchField: "tag", matchOperator: "is", matchValue: "preorder", behaviour: "merchant", procMin: 0, procMax: 0, isEnabled: false },
+      // { matchField: "tag", matchOperator: "is", matchValue: "preorder", behaviour: "merchant", procMin: 0, procMax: 0, isEnabled: false },
       { matchField: "type", matchOperator: "is", matchValue: "Digital", behaviour: "hide", procMin: 0, procMax: 0, isEnabled: false },
     ],
   });

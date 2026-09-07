@@ -18,7 +18,7 @@ export const DEFAULT_RULES = [
     procMax: 21,
     isEnabled: true,
   },
-  {
+  /* {
     matchField: "tag",
     matchOperator: "is",
     matchValue: "preorder",
@@ -26,7 +26,7 @@ export const DEFAULT_RULES = [
     procMin: 0,
     procMax: 0,
     isEnabled: true,
-  },
+  }, */
   {
     matchField: "type",
     matchOperator: "is",

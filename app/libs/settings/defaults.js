@@ -99,7 +99,7 @@ export const DEFAULT_RULES = [
     procMax: 21,
     isEnabled: false,
   },
-  {
+  /* {
     priorityOrder: 1,
     matchField: "tag",
     matchOperator: "is",
@@ -108,9 +108,9 @@ export const DEFAULT_RULES = [
     procMin: 0,
     procMax: 0,
     isEnabled: false,
-  },
+  }, */
   {
-    priorityOrder: 2,
+    priorityOrder: 1,
     matchField: "type",
     matchOperator: "is",
     matchValue: "Digital",
